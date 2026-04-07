@@ -12,7 +12,6 @@ A comprehensive Java-based console application for managing university operation
 - [Usage](#usage)
 - [Project Structure](#project-structure)
 - [API Documentation](#api-documentation)
-- [Contributing](#contributing)
 
 ## 🎯 Overview
 
@@ -351,20 +350,3 @@ db.password=nitin
 ## 📄 License
 
 This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 👥 Authors
-
-- **Developer**: [Your Name]
-- **Institution**: [University Name]
-
-## 🙏 Acknowledgments
-
-- Java Development Team
-- MySQL Community
-- Open source contributors
-
----
-
-**Last Updated**: April 3, 2026
-**Version**: 1.0.0</content>
-<parameter name="filePath">c:\Users\Nitin\OneDrive\Desktop\UniversityManagement\README.md
