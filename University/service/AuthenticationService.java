@@ -1,7 +1,9 @@
 package com.University.service;
 
-import com.University.databaseAccess.UserDAO;
+import java.security.InvalidAlgorithmParameterException;
 
+import com.University.databaseAccess.UserDAO;
+import com.University.exception.InvalidCredentialsException;
 import com.University.exception.userAlreadyExistException;
 import com.University.model.user;
 import com.University.util.sessionManager;
@@ -46,24 +48,23 @@ public class AuthenticationService
 			
 			if(existingUser == null)
 			{
-				throw new userAlreadyExistException("user do not exist please SignUp");
+				throw new InvalidCredentialsException("INVALID EMAIL/PASSWORD!");
 				
 			}
 			
 			if((existingUser.getPassword()).equals(password))
 			{
-				System.out.println("LOGGED IN successfully!! congratulations");
 				sessionManager.setCurrentUser(existingUser);
 			}
 			else
 			{
 				existingUser = null;
-				System.out.print("your password/email is incorrect");
+				System.out.print("your password/email is incorrect\n");
 			}
 		}
 		catch(Exception ex)
 		{
-			ex.printStackTrace();
+			System.out.println(ex);
 		}
 		return existingUser;
 	}

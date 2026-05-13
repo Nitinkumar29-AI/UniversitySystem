@@ -1,5 +1,6 @@
 package com.University.service;
 
+import java.sql.SQLException;
 import java.util.List;
 
 import com.University.DTO.StudentProfDTO;
@@ -16,16 +17,15 @@ public class EnrollmentService
 		{
 			if(enrollmentdao.isAlreadyEnrolled(studentId, courseCode))
 			{
-				throw new CourseAlreadyEnrolled("you are already enrolled");
+				throw new CourseAlreadyEnrolled("The Course "+courseCode+" is already registered!");
 			}
+			enrollmentdao.insertEnrollment( courseCode, studentId, semester);
 		}
 		catch(CourseAlreadyEnrolled ex)
 		{
-			ex.printStackTrace();
+			System.out.println(ex);
 		}		
 		
-		
-		enrollmentdao.insertEnrollment( courseCode, studentId, semester);
 		
 	}
 	
@@ -46,6 +46,11 @@ public class EnrollmentService
 	public void insertEnrollment(String courseId, int studentId, int semester) 
 	{
 		enrollmentdao.insertEnrollment(courseId, studentId, semester);
+		
+	}
+
+	public void dropCourse(int studentId, String course_code) {
+		enrollmentdao.dropCourse(studentId, course_code);
 		
 	}
 	

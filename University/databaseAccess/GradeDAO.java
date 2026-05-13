@@ -18,7 +18,7 @@ public class GradeDAO
 		{
 			Connection conn = DBConnection.getConnection();
 		
-			String query = "SELECT * FROM grades WHERE student_id = ? AND course_id = ?";
+			String query = "SELECT * FROM grade WHERE student_id = ? AND course_id = ?";
 		
 			PreparedStatement stmt = conn.prepareStatement(query);
 			stmt.setInt(1, studentId);
@@ -46,7 +46,7 @@ public class GradeDAO
 		{
 			Connection conn = DBConnection.getConnection();
 			
-			String query = "INSERT INTO grades (student_id, course_id, semester, grade) VALUES (?, ?, ?, ?)"; 
+			String query = "INSERT INTO grade (student_id, Course_id, semester, grade) VALUES (?, ?, ?, ?)";
 			
 			PreparedStatement stmt = conn.prepareStatement(query);
 			stmt.setInt(1,studentId);
@@ -69,7 +69,7 @@ public class GradeDAO
         {
             Connection conn = DBConnection.getConnection();
 
-            String query = "UPDATE grades SET grade = ? WHERE student_id = ? AND course_id = ?";
+            String query = "UPDATE grade SET grade = ? WHERE student_id = ? AND course_id = ?";
             
             PreparedStatement stmt = conn.prepareStatement(query);
 

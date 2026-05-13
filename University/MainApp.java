@@ -11,6 +11,7 @@ import com.University.enums.Role;
 import com.University.model.*;
 import com.University.service.*;
 import com.University.util.sessionManager;
+import com.mysql.cj.exceptions.ConnectionIsClosedException;
 
 public class MainApp 
 {
@@ -26,12 +27,12 @@ public class MainApp
             System.out.println("1. Register");
             System.out.println("2. Login");
             System.out.println("3. Exit");
-
-            int choice = sc.nextInt();
-            sc.nextLine(); // clear buffer
+            System.out.print("\nEnter your choice: ");
 
             try 
             {
+            	int choice = Integer.parseInt(sc.nextLine());
+            	
             	AuthenticationService authservice = new AuthenticationService();
                 switch (choice) 
                 {
@@ -48,7 +49,7 @@ public class MainApp
                         System.out.print("Enter Password: ");
                         String password = sc.nextLine();
                         
-                        System.out.println("enter the role: ");
+                        System.out.println("entr the role: ");
                         String role = sc.nextLine();
                         user usr = null;
                         if(role.equalsIgnoreCase("student"))
@@ -64,13 +65,22 @@ public class MainApp
                         	
                         	usr = new Professor(name,email,password,department,specialization);
                         }
-                    
+                        else if(role.equalsIgnoreCase("Admin"))
+                        {
+                        	System.out.println("Admin signup not allowed");
+                        	break;
+                        }
+                        else 
+                        {
+                        	System.out.println("Invalid role entered.");
+                        	break;
+						}
                         authservice.register(usr);
                         System.out.println("Registered Successfully!");
                         break;
 
                     case 2:
-                    	System.out.print("enter the email Id: ");
+                    	System.out.print("\nenter the email Id: ");
                     	email = sc.nextLine();
                     	System.out.print("Enter the Password: ");
                     	password = sc.nextLine();
@@ -80,16 +90,19 @@ public class MainApp
                     	sessionManager.setCurrentUser(usr);
                     	if(usr!=null)
                     	{
-                    		System.out.println("\n====login successfull welcome====");
+                    		System.out.printf("\n==== login as %s successful =====\n====== WELCOME ======\n",(String.valueOf(usr.getRole())).toLowerCase());
                     	}
-                    	
+                    	else 
+                    	{
+                    		break;
+						}
                     	if((usr.getRole())==Role.STUDENT)
                     	{
                     		StudentMenu menu = new StudentMenu(); 
                     		while(true)
                     		{
                     			menu.showStudentMenu();
-                    			int schoice = sc.nextInt();
+                    			int schoice = Integer.parseInt(sc.nextLine());
                     			menu.studentChoice(schoice,(student)usr);
                     			if(schoice==8)
                     			{
@@ -103,7 +116,7 @@ public class MainApp
                     		while(true)
                     		{
                     			menu.showprofessorMenu();
-                    			int pchoice = sc.nextInt();
+                    			int pchoice = Integer.parseInt(sc.nextLine());
                     			menu.ProfessorChoice(pchoice, (Professor)usr);
                     			if(pchoice==4)
                     			{
@@ -117,15 +130,13 @@ public class MainApp
                     		while(true)
                     		{
                     			menu.showAdminMenu();
-                    			int Achoice = sc.nextInt();
-                    			sc.nextLine();
+                    			int Achoice = Integer.parseInt(sc.nextLine());
                     			menu.adminChoice(Achoice, (Admin)usr);
                     			if(Achoice==7)
                     			{
                     				break;
                     			}
-                    		}
-                    		
+                    		} 		
                     		
                     	}
                                         	
@@ -138,13 +149,13 @@ public class MainApp
                         return;
 
                     default:
-                        System.out.println("Invalid choice!");
+                        System.out.println("Invalid choice!\n");
                 }
 
             } 
             catch (Exception ex) 
             {
-                System.out.println("Error: " + ex.getMessage());
+                System.out.println(ex);
             }
         }
     }

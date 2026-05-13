@@ -1,5 +1,6 @@
 package com.University.service;
 
+import java.sql.Connection;
 import java.util.List;
 
 import com.University.databaseAccess.ComplaintDAO;
@@ -22,14 +23,20 @@ public class ComplaintService
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-
-	    for (complaint com : list) 
-	    {
-	        System.out.println(
-	            com.getComplaintId() + " | " +
-	            com.getDescription() + " | " +
-	            com.getStatus() + " | " + (com.getResolution() == null ? "No response yet" : com.getResolution()));
-	    }
+		
+		// Table Header
+		System.out.printf("+--------------+----------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------+%n");
+		System.out.printf("| %-12s | %-100s | %-100s |%n","Complaint ID","Description","Resolution");
+		System.out.printf("+--------------+----------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------+%n");
+			
+		
+		for (complaint com : list) 
+		    {
+			System.out.printf("| %-12d | %-100s | %-100s |%n",com.getComplaintId(),com.getDescription(),(com.getResolution()==null?"No Response yet" : com.getResolution()));
+		    }
+		
+		//Table footer:
+		System.out.printf("+--------------+----------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------+%n");
 	}
 	
 	public void filecomplaint(int studentId, String description)
@@ -67,10 +74,19 @@ public class ComplaintService
 				System.out.println("---Complaint Box is empty ---");
 				return;
 			}
-			for(complaint com : allComplaint)
-			{
-				System.out.println(com);
-			}
+			System.out.printf("+--------------+----------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------+%n");
+			System.out.printf("| %-12s | %-100s | %-100s |%n","Complaint ID","Description","Resolution");
+			System.out.printf("+--------------+----------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------+%n");
+				
+			
+			for (complaint com : allComplaint) 
+			    {
+				System.out.printf("| %-12d | %-100s | %-100s |%n",com.getComplaintId(),com.getDescription(),(com.getResolution()==null?"No Response yet" : com.getResolution()));
+			    }
+			
+			//Table footer:
+			System.out.printf("+--------------+----------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------+%n");
+
 					
 		}
 		catch(Exception ex)
